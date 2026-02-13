@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Navindi 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+.hero {
+  height: 100vh;
+  background: url("photo.jpg") center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+}
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.95);
+  padding: 35px 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  max-width: 340px;
+  z-index: 2;
+}
+h1 {
+  color: #e63946;
+  margin-bottom: 5px;
+}
+p {
+  color: #555;
+  font-size: 17px;
+}
+button {
+  padding: 12px 22px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.yes {
+  background: #e63946;
+  color: white;
+}
+.no {
+  background: #adb5bd;
+  color: white;
+  position: absolute;
+}
+.from {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #888;
+}
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c0e9c4b62.mp3">
+</audio>
+<div class="hero">
+  <div class="overlay"></div>
+  <div class="card" id="card">
+    <h1>Navindi Amarathunga 💕</h1>
+    <p>Will you be my Valentine?</p>
+    <button class="yes" onclick="yesClicked()">Yes 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveButton()">No 😢</button>
+    <div class="from">From Pruthuvi</div>
+  </div>
+</div>
+<script>
+document.body.addEventListener("click", () => {
+  document.getElementById("music").play();
+}, { once: true });
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random()*20 + 15) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 400);
+const messages = ["Are you sure? 🥺","Think again 😭","Don't break my heart 💔","Last chance 😳","Yes is better 😏"];
+let i = 0;
+function moveButton() {
+  const btn = document.getElementById("noBtn");
+  const card = document.getElementById("card");
+  const maxX = card.offsetWidth - btn.offsetWidth;
+  const maxY = card.offsetHeight - btn.offsetHeight;
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+  btn.innerText = messages[i % messages.length];
+  i++;
+}
+function yesClicked() {
+  document.body.innerHTML = `<div style="height:100vh;background: linear-gradient(135deg,#ff758c,#ff7eb3);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;">
+    <h1 style="font-size:42px;">She said YES! 💘</h1>
+    <p style="font-size:20px;">Pruthuvi is now the happiest man alive 🥰</p>
+    <div style="font-size:40px;">💖 💕 💖 💕</div>
+  </div>`;
+  setTimeout(() => {
+    window.location.href = "https://wa.me/?text=I%20said%20YES%20to%20being%20your%20Valentine%20💖";
+  }, 2000);
+}
+</script>
+</body>
+</html>
